@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iron Lady | Internal Ops Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="app-header">
+      <div class="logo-container">
+        <h1>Iron Lady <span>Internal Ops</span></h1>
+      </div>
+      <div style="display: flex; gap: 15px; align-items: center">
+        <div
+          class="btn-secondary"
+          style="border-radius: 20px; font-weight: bold"
+        >
+          Total: <span id="total-count">0</span>
+        </div>
+        <button id="theme-toggle" class="btn-secondary">Toggle Theme</button>
+      </div>
+    </header>
+
+    <main class="dashboard-container">
+      <aside class="sidebar">
+        <!-- 🔹 ENHANCED LEAD ENTRY (CONTENT ONLY) -->
+        <section class="card">
+          <h2>Website Lead Intake</h2>
+          <form id="lead-form">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input id="lead-name" required />
+            </div>
+
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="lead-email" required />
+            </div>
+
+            <div class="form-group">
+              <label>Contact Number</label>
+              <input type="tel" id="lead-phone" placeholder="+91 9XXXXXXXXX" />
+            </div>
+
+            <div class="form-group">
+              <label>Program of Interest</label>
+              <select id="lead-program" required>
+                <option value="">Select Program</option>
+                <option value="Leadership Essentials Program">
+                  Leadership Essentials Program
+                </option>
+                <option value="100 Board Members Program">
+                  100 Board Members Program
+                </option>
+                <option value="Master of Business Warfare">
+                  Master of Business Warfare
+                </option>
+                <option value="Iron Lady Leadership Masterclass">
+                  Iron Lady Leadership Masterclass
+                </option>
+                <option value="Not Identified">Not Identified</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primary">Add to Pipeline</button>
+          </form>
+        </section>
+
+        <section id="ai-panel" class="card hidden">
+          <h2>AI Follow-up</h2>
+          <div id="ai-content" class="ai-box"></div>
+          <button
+            onclick="
+              document.getElementById('ai-panel').classList.add('hidden')
+            "
+            class="btn-secondary"
+            style="width: 100%; margin-top: 10px"
+          >
+            Dismiss
+          </button>
+        </section>
+      </aside>
+
+      <section class="main-content">
+        <div class="card table-card">
+          <div class="table-header">
+            <h2 style="margin: 0; border: none">Lead Pipeline</h2>
+            <button id="refresh-btn" class="btn-secondary">Sync Data</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Program</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leads-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
